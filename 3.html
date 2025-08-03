@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Registration</title>
+  <style>
+    body 
+    {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      margin-top: 100px;
+      background: #f0f4f8;
+    }
+
+    main 
+    {
+      padding: 2rem;
+      max-width: 500px;
+      margin: auto;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 
+    {
+      text-align: center;
+      color: rgb(4, 9, 97);
+    }
+
+    form label 
+    {
+      display: block;
+      margin: 1em 0 0.5em;
+      font-weight: bold;
+    }
+
+    input 
+    {
+      width: 100%;
+      padding: 0.6em;
+      margin-bottom: 0.5em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button 
+    {
+      padding: 0.7em;
+      width: 100%;
+      background-color: rgb(4, 9, 97);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    #errorBox 
+    {
+      color: red;
+      margin-top: 1em;
+    }
+
+    meter 
+    {
+      width: 100%;
+      height: 10px;
+    }
+
+    #strengthText 
+    {
+      font-size: 0.9em;
+      color: #333;
+    }
+
+    nav 
+    {
+      background: #222;
+      color: white;
+      padding: 1em;
+    }
+
+    .toggle-btn 
+    {
+      font-size: 1.5em;
+      cursor: pointer;
+    }
+
+    nav ul 
+    {
+      list-style: none;
+      padding: 0;
+      margin-top: 1em;
+    }
+
+    nav ul li 
+    {
+      margin: 0.5em 0;
+    }
+
+    nav ul li a 
+    {
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <main>
+    <h2>User Registration</h2>
+    <form id="registrationForm" onsubmit="return validateForm()">
+      <label>Full Name:
+        <input type="text" id="name" name="name" required />
+      </label>
+
+      <label>Email:
+        <input type="email" id="email" name="email" required />
+      </label>
+
+      <label>Password:
+        <input type="password" id="password" name="password" required onkeyup="checkStrength()" />
+        <meter max="4" id="strengthMeter"></meter>
+        <span id="strengthText"></span>
+      </label>
+
+      <label>Phone:
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required />
+      </label>
+
+      <label>Age:
+        <input type="number" id="age" name="age" min="18" max="100" required />
+      </label>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div id="errorBox"></div>
+  </main>
+
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const phone = document.getElementById("phone").value;
+      const age = document.getElementById("age").value;
+      const errorBox = document.getElementById("errorBox");
+
+      let errors = [];
+
+      if (!/^[a-zA-Z\s]+$/.test(name)) 
+      {
+        errors.push("Name must contain only letters and spaces.");
+      }
+
+      if (password.length < 6) 
+      {
+        errors.push("Password must be at least 6 characters.");
+      }
+
+      if (!/^\d{10}$/.test(phone)) 
+      {
+        errors.push("Phone must be exactly 10 digits.");
+      }
+
+      if (age < 18 || age > 100) 
+      {
+        errors.push("Age must be between 18 and 100.");
+      }
+
+      if (errors.length > 0) {
+        errorBox.innerHTML = errors.join("<br>");
+        return false;
+      }
+
+      alert("Registration Successful!");
+      return true;
+    }
+
+    function checkStrength() 
+    {
+      const strengthText = document.getElementById("strengthText");
+      const strengthMeter = document.getElementById("strengthMeter");
+      const password = document.getElementById("password").value;
+
+      let strength = 0;
+
+      if (password.length > 5) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[@$!%*?&#]/.test(password)) strength++;
+
+      strengthMeter.value = strength;
+
+      const strengthMsg = ["Very Weak", "Weak", "Good", "Strong"];
+      strengthText.textContent = password ? strengthMsg[strength - 1] || "Very Weak" : "";
+    }
+
+    function toggleMenu() 
+    {
+      const nav = document.getElementById("sidebar");
+      nav.classList.toggle("open");
+    }
+  </script>
+</body>
+</html>
